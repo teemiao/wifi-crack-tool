@@ -1,4 +1,4 @@
-name: Build Windows EXE (Python)
+name: Build Windows EXE (WiFi Crack Tool)
 
 on:
   push:
@@ -16,7 +16,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.10'
 
       - name: Install dependencies
         run: |
@@ -25,12 +25,12 @@ jobs:
           if (Test-Path requirements.txt) { pip install -r requirements.txt }
 
       - name: Build EXE with PyInstaller
-        # 如果是带图形界面的程序，在 --onefile 后加上 --windowed 隐藏黑框控制台
-        # 将 main.py 替换为你的主程序入口文件名
-        run: pyinstaller --onefile --windowed --name MyWindowsApp main.py
+        run: pyinstaller --onefile --windowed --add-data "passwords.txt;." --name wifi_crack_tool wifi_crack_tool.py
 
-      - name: Upload EXE
+      - name: Upload Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: Windows-Python-EXE
-          path: dist/*.exe
+          name: wifi_crack_tool_win64
+          path: |
+            dist/wifi_crack_tool.exe
+            passwords.txt
